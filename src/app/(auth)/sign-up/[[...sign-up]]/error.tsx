@@ -1,0 +1,29 @@
+"use client";
+
+import Link from "next/link";
+import { Button } from "@/components/ui/button";
+
+export default function SignUpError({
+  error: _error,
+  unstable_retry,
+}: {
+  error: Error & { digest?: string };
+  unstable_retry: () => void;
+}) {
+  return (
+    <div className="min-h-screen flex flex-col items-center justify-center bg-white gap-4 px-4 text-center">
+      <h1 className="text-lg font-semibold text-zinc-900">Something went wrong</h1>
+      <p className="text-sm text-zinc-500 max-w-xs">
+        We couldn&apos;t load the sign-up page. Please try again.
+      </p>
+      <div className="flex gap-3">
+        <Button variant="outline" onClick={unstable_retry}>
+          Try again
+        </Button>
+        <Button asChild className="bg-[#0095F6] hover:bg-[#1877F2] text-white">
+          <Link href="/">Sign in instead</Link>
+        </Button>
+      </div>
+    </div>
+  );
+}
